@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "fallback_to_original": true,
+  "proxies": {
+    "m.dcinside.com": [
+      "m.fixdcinside.com",
+      "m.fxdcinside.com"
+    ],
+    "gall.dcinside.com": [
+      "gall.fixdcinside.com",
+      "gall.fxdcinside.com"
+    ]
+  }
+}
