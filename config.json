@@ -9,6 +9,12 @@
     "gall.dcinside.com": [
       "gall.fixdcinside.com",
       "gall.fxdcinside.com"
+    ],
+    "x.com": [
+      "vxtwitter.com"
+    ],
+    "twitter.com": [
+      "vxtwitter.com"
     ]
   }
 }
