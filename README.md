@@ -1,4 +1,4 @@
-﻿# DCShare
+﻿# DC2Discord
 
 디시인사이드(`dcinside.com`) 링크를 안드로이드 공유(`ACTION_SEND`) 메뉴에서 받아 Discord 임베드 프리뷰용 프록시 링크(`fixdcinside` / `fxdcinside`)로 빠르게 변환해 전달하는 경량 안드로이드 유틸리티입니다.
 
