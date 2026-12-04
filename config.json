@@ -1,6 +1,5 @@
 {
   "version": 1,
-  "timeout_ms": 1000,
   "fallback_to_original": true,
   "proxies": {
     "m.dcinside.com": [
