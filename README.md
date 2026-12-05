@@ -1,6 +1,6 @@
 # Share2Discord
 
-디시인사이드(`dcinside.com`) 및 X / Twitter(`x.com`, `twitter.com`) 링크를 안드로이드 공유(`ACTION_SEND`) 메뉴에서 받아 Discord 임베드 프리뷰용 프록시 링크(`fixdcinside`, `vxtwitter`, `fxtwitter` 등)로 빠르게 변환해 전달하는 경량 안드로이드 유틸리티입니다.
+디시인사이드(`dcinside.com`) 및 X / Twitter(`x.com`, `twitter.com`) 링크를 안드로이드 공유(`ACTION_SEND`) 메뉴에서 받아 Discord 임베드 프리뷰용 프록시 링크(`fixdcinside`, `fxdcinside`, `vxtwitter`, `fxtwitter` 등)로 빠르게 변환해 전달하는 경량 안드로이드 유틸리티입니다.
 
 ## 주요 기능
 
@@ -18,7 +18,8 @@
 
 ## 프록시 서버 출처 및 연결
 
-- 디시인사이드 프록시 변환은 **[effx13/fixdcinside](https://github.com/effx13/fixdcinside)** (제작자: **effx13**) 서버 사양을 기반으로 동작합니다.
+- `fixdcinside` 프록시 도메인은 **[effx13/fixdcinside](https://github.com/effx13/fixdcinside)** 프로젝트를 참고합니다.
+- `fxdcinside` 프록시 도메인은 **[KOZ39/fxdcinside.com](https://github.com/KOZ39/fxdcinside.com)** 프로젝트를 참고합니다.
 - `vxtwitter` 프록시 도메인은 **[dylanpdx/BetterTwitFix](https://github.com/dylanpdx/BetterTwitFix)** 프로젝트를 참고합니다.
 - `fxtwitter` 프록시 도메인은 **[FxEmbed/FxEmbed](https://github.com/FxEmbed/FxEmbed)** 프로젝트를 참고합니다.
 
