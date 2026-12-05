@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "DCShare"
+rootProject.name = "Share2Discord"
 include(":app")
