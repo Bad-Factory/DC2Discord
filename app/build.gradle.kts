@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "com.badfactory.dcshare"
+    namespace = "com.badfactory.share2discord"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.badfactory.dcshare"
+        applicationId = "com.badfactory.share2discord"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
