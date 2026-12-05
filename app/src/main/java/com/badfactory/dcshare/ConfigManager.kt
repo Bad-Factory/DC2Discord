@@ -1,4 +1,4 @@
-package com.badfactory.dcshare
+package com.badfactory.share2discord
 
 import android.content.Context
 import org.json.JSONObject
@@ -13,28 +13,22 @@ data class ProxyConfig(
 class ConfigManager(context: Context) {
 
     private val appContext = context.applicationContext
-    private val prefs = appContext.getSharedPreferences("dc_share_prefs", Context.MODE_PRIVATE)
+    private val prefs = appContext.getSharedPreferences("share2discord_prefs", Context.MODE_PRIVATE)
 
     companion object {
         private const val CONFIG_URL =
-            "https://raw.githubusercontent.com/Bad-Factory/dc_discord_share_link_redirect/refs/heads/main/config.json"
+            "https://raw.githubusercontent.com/Bad-Factory/Share2Discord/refs/heads/main/config.json"
         private const val KEY_CACHED_JSON = "cached_config_json"
         private const val ASSET_CONFIG_FILE = "config.json"
         private const val REFRESH_TIMEOUT_MS = 1500
     }
 
-    /**
-     * 1순위: SharedPreferences 캐시
-     * 2순위: APK 내 assets/config.json
-     * 3순위: 빈 설정(원본 폴백 기준)
-     */
     fun getCachedConfig(): ProxyConfig {
         val cachedJson = prefs.getString(KEY_CACHED_JSON, null)
         if (!cachedJson.isNullOrBlank()) {
             try {
                 return parseJson(cachedJson)
             } catch (_: Exception) {
-                // 손상된 캐시 무시
             }
         }
 
@@ -43,7 +37,6 @@ class ConfigManager(context: Context) {
             try {
                 return parseJson(assetJson)
             } catch (_: Exception) {
-                // 손상된 에셋 무시
             }
         }
 
@@ -58,9 +51,6 @@ class ConfigManager(context: Context) {
         }
     }
 
-    /**
-     * 액티비티 종료 후에도 안전하게 실행되도록 백그라운드 스레드에서 설정 갱신
-     */
     fun refreshInBackground() {
         Thread {
             try {
@@ -74,12 +64,11 @@ class ConfigManager(context: Context) {
 
                 if (conn.responseCode == HttpURLConnection.HTTP_OK) {
                     val body = conn.inputStream.bufferedReader().use { it.readText() }
-                    parseJson(body) // 유효한 JSON인지 확인
+                    parseJson(body)
                     prefs.edit().putString(KEY_CACHED_JSON, body).apply()
                 }
                 conn.disconnect()
             } catch (_: Exception) {
-                // 백그라운드 갱신 실패 시 기존 캐시/에셋 유지
             }
         }.apply {
             isDaemon = false
