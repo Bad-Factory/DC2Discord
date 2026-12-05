@@ -1,4 +1,4 @@
-package com.badfactory.dcshare
+package com.badfactory.share2discord
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import java.util.regex.Matcher
 import java.util.regex.Pattern
 
 class ShareToDiscordActivity : Activity() {
@@ -27,7 +28,6 @@ class ShareToDiscordActivity : Activity() {
             sendToDiscord(targetText)
         }
 
-        // 다음 공유를 위해 백그라운드에서 config.json 갱신
         configManager.refreshInBackground()
         finish()
     }
@@ -115,7 +115,6 @@ class ShareToDiscordActivity : Activity() {
     private fun normalizePathForHost(host: String, encodedPath: String): String {
         val cleanHost = host.removePrefix("www.").removePrefix("mobile.")
         if (cleanHost == "x.com" || cleanHost == "twitter.com") {
-            // 예: /ken803s/status/2128428690220708235/video/1 -> /ken803s/status/2128428690220708235
             val statusMatch = Regex("^(/[^/]+/status/\\d+)(?:/.*)?$").find(encodedPath)
             if (statusMatch != null) {
                 return statusMatch.groupValues[1]
