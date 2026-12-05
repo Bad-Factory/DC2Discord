@@ -1,5 +1,9 @@
 # Share2Discord
 
+<div align="center">
+<img src="Image/Share2Discord.png" alt="Logo" /><p></p>
+</div>
+
 디시인사이드(`dcinside.com`) 및 X / Twitter(`x.com`, `twitter.com`) 링크를 안드로이드 공유(`ACTION_SEND`) 메뉴에서 받아 Discord 임베드 프리뷰용 프록시 링크(`fixdcinside`, `fxdcinside`, `vxtwitter`, `fxtwitter` 등)로 빠르게 변환해 전달하는 경량 안드로이드 유틸리티입니다.
 
 ## 주요 기능
