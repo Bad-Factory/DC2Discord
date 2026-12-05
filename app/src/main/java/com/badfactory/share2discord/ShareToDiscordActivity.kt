@@ -2,7 +2,6 @@ package com.badfactory.share2discord
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -28,6 +27,7 @@ class ShareToDiscordActivity : Activity() {
             sendToDiscord(targetText)
         }
 
+        // 다음 공유를 위해 백그라운드에서 config.json 갱신
         configManager.refreshInBackground()
         finish()
     }
@@ -164,20 +164,6 @@ class ShareToDiscordActivity : Activity() {
                     null
                 )
             )
-        }
-    }
-
-    companion object {
-        fun openInDcApp(context: Context, url: String) {
-            val viewIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
-                setPackage("com.dcinside.app")
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            try {
-                context.startActivity(viewIntent)
-            } catch (_: ActivityNotFoundException) {
-                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-            }
         }
     }
 }
